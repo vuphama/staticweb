@@ -37,12 +37,15 @@ npx http-server
 
 Then open `http://localhost:8000` in your browser.
 
+The interactive contact form demo is available at [`/demo/`](demo/). It validates inputs locally and does not send messages.
+
 ## File Structure
 
 ```
 staticweb/
 ├── index.html    # Main HTML file
 ├── styles.css    # CSS styling
+├── demo/         # Interactive website and contact form demo
 └── README.md     # This file
 ```
 
