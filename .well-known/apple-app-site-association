@@ -1,0 +1,26 @@
+{
+  "applinks":{
+     "apps":[
+        
+     ],
+     "details":[
+        {
+           "appIDs":[
+              "6R987Q4TZ5.com.diveroid.diveroid3.0"
+           ],
+           "components":[
+              {
+                 "/":"/*",
+                 "comment":"allow all other paths to open in the app"
+              }
+           ]
+        },
+        {
+           "appID":"6R987Q4TZ5.com.diveroid.diveroid3.0",
+           "paths":[
+              "/verifyemail*"
+           ]
+        }
+     ]
+  }
+}

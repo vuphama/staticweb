@@ -3,83 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple static website">
-    <title>Simple Static Website</title>
+    <meta name="description" content="A simple static web page">
+    <title>Static Web Page</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
+        <h1>Welcome to My Static Web Page</h1>
         <nav>
-            <div class="container">
-                <h1>My Simple Website</h1>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
         </nav>
     </header>
 
     <main>
-        <section id="home" class="hero">
-            <div class="container">
-                <h2>Welcome to Our Simple Website</h2>
-                <p>This is a clean and modern static website built with HTML, CSS, and JavaScript.</p>
-                <a href="#contact" class="cta-btn">Get Started</a>
-            </div>
+        <section id="home">
+            <h2>Home</h2>
+            <p>This is a simple static web page created with HTML and CSS.</p>
+            <p>No server-side processing or JavaScript frameworks are required to view this page.</p>
         </section>
 
-        <section id="about" class="about">
-            <div class="container">
-                <h2>About Us</h2>
-                <div class="about-content">
-                    <div class="about-card">
-                        <h3>Simple</h3>
-                        <p>Clean and straightforward design that's easy to navigate.</p>
-                    </div>
-                    <div class="about-card">
-                        <h3>Modern</h3>
-                        <p>Built with modern web technologies and best practices.</p>
-                    </div>
-                    <div class="about-card">
-                        <h3>Responsive</h3>
-                        <p>Works perfectly on all devices and screen sizes.</p>
-                    </div>
-                </div>
-            </div>
+        <section id="about">
+            <h2>About</h2>
+            <p>This page demonstrates the basics of static web development:</p>
+            <ul>
+                <li>HTML5 semantic structure</li>
+                <li>CSS styling</li>
+                <li>Responsive design principles</li>
+            </ul>
         </section>
 
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2>Contact form demo</h2>
-                <p id="contact-description">Try the form below. This demo does not send messages.</p>
-                <form id="contact-form" aria-describedby="contact-description">
-                    <div class="form-group">
-                        <label for="name">Your name</label>
-                        <input type="text" id="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Your email</label>
-                        <input type="email" id="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Your message</label>
-                        <textarea id="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn" disabled>Check demo form</button>
-                    <p id="contact-status" role="status"></p>
-                </form>
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Feel free to reach out through your preferred method of communication.</p>
+            <div class="contact-info">
+                <p>Email: example@email.com</p>
+                <p>Location: Worldwide</p>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2024 Simple Website. All rights reserved.</p>
-        </div>
+        <p>&copy; 2025 Static Web. All rights reserved.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

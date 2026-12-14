@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple static website">
+    <title>Simple Static Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1>My Simple Website</h1>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Welcome to Our Simple Website</h2>
+                <p>This is a clean and modern static website built with HTML, CSS, and JavaScript.</p>
+                <a href="#contact" class="cta-btn">Get Started</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>Simple</h3>
+                        <p>Clean and straightforward design that's easy to navigate.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Modern</h3>
+                        <p>Built with modern web technologies and best practices.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Responsive</h3>
+                        <p>Works perfectly on all devices and screen sizes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact form demo</h2>
+                <p id="contact-description">Try the form below. This demo does not send messages.</p>
+                <form id="contact-form" aria-describedby="contact-description">
+                    <div class="form-group">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" disabled>Check demo form</button>
+                    <p id="contact-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Simple Website. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
