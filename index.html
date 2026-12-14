@@ -26,7 +26,7 @@
             <div class="container">
                 <h2>Welcome to Our Simple Website</h2>
                 <p>This is a clean and modern static website built with HTML, CSS, and JavaScript.</p>
-                <button id="cta-button" class="cta-btn">Get Started</button>
+                <a href="#contact" class="cta-btn">Get Started</a>
             </div>
         </section>
 
@@ -52,19 +52,23 @@
 
         <section id="contact" class="contact">
             <div class="container">
-                <h2>Contact Us</h2>
-                <p>We'd love to hear from you!</p>
-                <form id="contact-form">
+                <h2>Contact form demo</h2>
+                <p id="contact-description">Try the form below. This demo does not send messages.</p>
+                <form id="contact-form" aria-describedby="contact-description">
                     <div class="form-group">
-                        <input type="text" id="name" placeholder="Your Name" required>
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" placeholder="Your Email" required>
+                        <label for="email">Your email</label>
+                        <input type="email" id="email" required>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        <label for="message">Your message</label>
+                        <textarea id="message" rows="5" required></textarea>
                     </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
+                    <button type="submit" class="submit-btn" disabled>Check demo form</button>
+                    <p id="contact-status" role="status"></p>
                 </form>
             </div>
         </section>

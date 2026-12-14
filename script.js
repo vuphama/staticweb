@@ -1,94 +1,36 @@
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
+// Keep fragment targets below the sticky header, including when it wraps.
+const header = document.querySelector("header");
+function updateHeaderHeight() {
+    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+}
+updateHeaderHeight();
+new ResizeObserver(updateHeaderHeight).observe(header);
+
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-status");
+
+contactForm.addEventListener("input", () => {
+    contactStatus.textContent = "";
 });
 
-// CTA Button interaction
-const ctaButton = document.getElementById('cta-button');
-if (ctaButton) {
-    ctaButton.addEventListener('click', () => {
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-            contactSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-}
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-// Form submission handling
-const contactForm = document.getElementById('contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-        
-        // Validate inputs
-        if (!name || !email || !message) {
-            showNotification('Please fill in all fields.', 'error');
-            return;
-        }
-        
-        // Basic email validation
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(email)) {
-            showNotification('Please enter a valid email address.', 'error');
-            return;
-        }
-        
-        // Display success message
-        showNotification(`Thank you, ${escapeHtml(name)}! Your message has been received. We'll get back to you soon.`, 'success');
-        
-        // Reset form
-        contactForm.reset();
-    });
-}
+    const { name, email, message } = contactForm.elements;
+    if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
+        contactStatus.textContent = "Please fill in all fields.";
+        return;
+    }
 
-// Helper function to escape HTML and prevent XSS
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        contactStatus.textContent = "Please enter a valid email address.";
+        return;
+    }
 
-// Accessible notification function
-function showNotification(message, type = 'success') {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.setAttribute('role', 'alert');
-    notification.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
-    notification.textContent = message;
-    
-    // Add to page
-    document.body.appendChild(notification);
-    
-    // Trigger animation
-    setTimeout(() => {
-        notification.classList.add('show');
-    }, 10);
-    
-    // Remove after 5 seconds
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            notification.remove();
-        }, 300);
-    }, 5000);
-}
+    contactStatus.textContent = "Form checked. This demo did not send a message.";
+});
+
+contactForm.querySelector("button").disabled = false;
 
 // Add animation on scroll
 const observerOptions = {
